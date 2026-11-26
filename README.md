@@ -91,4 +91,4 @@ passam também pela régua dele.
 
 ## Licença
 
-MIT, de Vitória Maria e André Farias.
+GPL-3.0-or-later, de Vitória Maria e André Farias (`LICENSE`).
