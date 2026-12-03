@@ -36,7 +36,8 @@ O que você importa é dado, nunca código, e passa pela régua antes de valer:
 
 A cópia do que você importa mora na pasta da extensão dentro da configuração do Hefesto
 (`~/.config/hefesto-dualsense4unix/mods/gerenciador-de-tema/`, pelo `XDG_CONFIG_HOME`), ao lado das escolhas, e a
-atualização não a toca.
+atualização não a toca. É assim desde o Hefesto 0.9.6; até a 0.9.5.4, ela morava na pasta
+de dados da extensão.
 
 ## Os botões da janela pelo seu CSS
 

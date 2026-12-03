@@ -171,12 +171,19 @@ def test_o_exemplo_do_readme_passa_pela_regua_do_meu_css() -> None:
     assert {f"headerbar button.{b}:hover" for b in ("fechar", "minimizar", "maximizar")} <= seletores
 
 
-def test_o_readme_diz_onde_mora_o_importado_e_o_que_o_hefesto_faz_com_o_important() -> None:
+def test_o_readme_diz_onde_mora_o_importado_e_o_que_o_hefesto_faz_com_o_important(
+        tmp_path: Path) -> None:
     tema = pytest.importorskip("hefesto_dualsense4unix.mods.tema")
     caminhos = pytest.importorskip("hefesto_dualsense4unix.utils.xdg_paths")
+    importados = pytest.importorskip("hefesto_dualsense4unix.mods.importados")
+    instalador = pytest.importorskip("hefesto_dualsense4unix.mods.instalador")
     leia = " ".join((RAIZ / "README.md").read_text(encoding="utf-8").split())
-    da_pessoa = caminhos.mods_da_pessoa_dir()
-    assert da_pessoa.name == "mods" and da_pessoa.parent == caminhos.config_dir()
+    lugares = instalador.Lugares(codigo=tmp_path / "código", dados=tmp_path / "dados" / "mods",
+                                 registro=tmp_path / "config" / "mods.json",
+                                 estado=tmp_path / "estado" / "mods.json")
+    copia = importados.caminho(MANIFESTO["id"], "tema_importado", lugares)
+    assert copia.parent == lugares.registro.parent / "mods" / MANIFESTO["id"]
+    assert caminhos.mods_registro_path().parent == caminhos.config_dir()
     assert f"{caminhos.config_dir().name}/mods/{MANIFESTO['id']}/" in leia
     assert "mora na pasta de dados da extensão" not in leia
     marcada = FOLHA.replace(TOKENS["--fg"] + ";", TOKENS["--fg"] + " !important;", 1)
