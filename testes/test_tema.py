@@ -169,3 +169,17 @@ def test_o_exemplo_do_readme_passa_pela_regua_do_meu_css() -> None:
     aplicada = meu_css.aplicar(_exemplo_do_meu_css()["texto"])
     seletores = {s for s, _ in meu_css.regras_da_janela(aplicada)}
     assert {f"headerbar button.{b}:hover" for b in ("fechar", "minimizar", "maximizar")} <= seletores
+
+
+def test_o_readme_diz_onde_mora_o_importado_e_o_que_o_hefesto_faz_com_o_important() -> None:
+    tema = pytest.importorskip("hefesto_dualsense4unix.mods.tema")
+    caminhos = pytest.importorskip("hefesto_dualsense4unix.utils.xdg_paths")
+    leia = " ".join((RAIZ / "README.md").read_text(encoding="utf-8").split())
+    da_pessoa = caminhos.mods_da_pessoa_dir()
+    assert da_pessoa.name == "mods" and da_pessoa.parent == caminhos.config_dir()
+    assert f"{caminhos.config_dir().name}/mods/{MANIFESTO['id']}/" in leia
+    assert "mora na pasta de dados da extensão" not in leia
+    marcada = FOLHA.replace(TOKENS["--fg"] + ";", TOKENS["--fg"] + " !important;", 1)
+    assert marcada != FOLHA
+    assert tema.validar(marcada).tokens == tema.validar(FOLHA).tokens
+    assert "`!important` no fim de um valor se ignora" in leia

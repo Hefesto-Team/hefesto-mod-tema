@@ -1,5 +1,12 @@
 # Mudanças
 
+## 2.0.1 (03/12/2026)
+
+- A extensão passa a GPL-3.0-or-later (26/11/2026): o `LICENSE` é o texto da GPL-3, e o `licenca` do manifesto e a seção «Licença» do README dizem o mesmo, com uma prova que confere os três. Antes era MIT; a autoria fica.
+- O exemplo do Meu CSS no README guarda o `:hover` de cada botão da barra, e o README diz que desligar o Meu CSS devolve a barra da interface na hora (01/11/2026).
+- O repositório roda os próprios testes e o conferidor do Hefesto a cada push e toda segunda-feira (25/11/2026).
+- O README diz onde mora a cópia do que se importa (a pasta da extensão na configuração do Hefesto, não a de dados) e que o `!important` no fim de um valor do tema importado se ignora, em vez de recusar a folha.
+
 ## 2.0.0 (30/10/2026)
 
 - A extensão vira o **Gerenciador de Tema** (`gerenciador-de-tema`) e mora em https://github.com/Hefesto-Team/hefesto-mod-tema. Substitui a `tema-claro`: instalar a nova tira a antiga e mantém as escolhas já feitas e o `meu.css`.

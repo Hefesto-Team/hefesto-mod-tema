@@ -1,7 +1,7 @@
 {
   "id": "gerenciador-de-tema",
   "nome": "Gerenciador de Tema",
-  "versao": "2.0.0",
+  "versao": "2.0.1",
   "api": ">=2,<3",
   "licenca": "GPL-3.0-or-later",
   "descricao": "O tema da interface do Hefesto: Escuro ou Claro, um tema seu, a cor de destaque, o lado dos botões da janela, a sua logo e o seu CSS.",

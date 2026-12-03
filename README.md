@@ -26,7 +26,7 @@ Tudo vale na hora, com a janela aberta. Desligar a extensão devolve o Escuro, a
 O que você importa é dado, nunca código, e passa pela régua antes de valer:
 
 - **Tema importado e Claro:** cada texto passa de 4,5:1 e cada destaque de 3:1 sobre os três fundos. Não vale
-  `url()`, `@import`, `var()`, barra invertida nem `!important`.
+  `url()`, `@import`, `var()` nem barra invertida; o `!important` no fim de um valor se ignora.
 - **Cor de destaque:** a que não passa de 3:1 sobre os fundos do tema não liga, e a janela diz por quê na linha.
 - **Logo:** PNG, JPEG ou WebP, conferida pelos bytes, até 256 KB e de 16 a 1024 px de lado. SVG nunca.
 - **Meu CSS:** cor e layout; não vale `url()`, `@import`, funções de imagem, `expression()`, barra invertida nem
@@ -34,7 +34,9 @@ O que você importa é dado, nunca código, e passa pela régua antes de valer:
   sem medida negativa e sem letra transparente: nenhum CSS esconde os botões. A linha que o GTK não entende fica
   de fora sozinha, e a janela abre igual.
 
-A cópia do que você importa mora na pasta de dados da extensão, e a atualização não a toca.
+A cópia do que você importa mora na pasta da extensão dentro da configuração do Hefesto
+(`~/.config/hefesto-dualsense4unix/mods/gerenciador-de-tema/`, pelo `XDG_CONFIG_HOME`), ao lado das escolhas, e a
+atualização não a toca.
 
 ## Os botões da janela pelo seu CSS
 
