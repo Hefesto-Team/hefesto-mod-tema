@@ -1,5 +1,3 @@
-"""O Gerenciador de Tema: o manifesto e a folha do Claro, medida pela mesma conta da régua do
-Hefesto (``mods/tema.py``)."""
 from __future__ import annotations
 
 import json
@@ -106,7 +104,6 @@ def test_a_tela_tem_rotulo_curto_com_maiuscula_e_dica() -> None:
 
 
 def test_o_css_de_quem_usa_e_uma_opcao_so_e_vem_desligada() -> None:
-    """O ``meu.css`` é a escolha de quem usa: uma opção do tipo ``css``, desligada de fábrica."""
     do_css = [o for o in MANIFESTO["opcoes"] if o["tipo"] == "css"]
     assert [o["id"] for o in do_css] == ["meu_css"]
     assert do_css[0]["padrao"] is False
@@ -121,20 +118,17 @@ def test_a_regua_do_hefesto_aceita_a_folha() -> None:
 
 
 def test_a_logo_ganha_o_disco_escuro_de_sempre() -> None:
-    """A logo do Hefesto fica a de sempre: o tema religa o disco escuro atrás da logo, com o aro claro."""
     assert TOKENS["--logo-fundo"] == "radial-gradient(circle at 35% 30%,#3b2d5c,#1a1b24 70%)"
     assert TOKENS["--logo-aro"] == TOKENS["--linha"]
 
 
 def test_o_fundo_em_volta_da_janela_fica_um_tom_abaixo_do_fundo() -> None:
-    """A moldura clara: abaixo do ``--app-bg``, como o ``#11121a`` da casa fica abaixo do ``#21222c``."""
     assert TOKENS["--fundo-da-pagina"] == "#dde1ea"
     assert _luminancia(TOKENS["--fundo-da-pagina"]) < _luminancia(TOKENS["--app-bg"])
     assert _contraste(TOKENS["--fg"], TOKENS["--fundo-da-pagina"]) >= 4.5
 
 
 def test_o_manifesto_passa_pela_regua_do_hefesto() -> None:
-    """Com o Hefesto importável, o manifesto inteiro (escolhas, importados e vínculos) é aceito."""
     manifesto = pytest.importorskip("hefesto_dualsense4unix.mods.manifesto")
     aceito = manifesto.ler_manifesto(RAIZ)
     assert aceito.id == "gerenciador-de-tema" and aceito.nome == "Gerenciador de Tema"
@@ -156,7 +150,6 @@ def _exemplo_do_meu_css() -> dict[str, str]:
 
 
 def test_o_exemplo_do_readme_guarda_o_hover_de_cada_botao() -> None:
-    """O fundo do Meu CSS vence o ``:hover`` do Hefesto: o exemplo traz o próprio, de outra cor."""
     exemplo = _exemplo_do_meu_css()
     for botao in ("fechar", "minimizar", "maximizar"):
         repouso = exemplo.get(f"headerbar button.{botao}")
