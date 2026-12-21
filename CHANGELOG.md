@@ -2,7 +2,7 @@
 
 ## Por publicar
 
-- O Claro troca o vazio do espectro do rádio (`--c-vazio`), que no Escuro é o cinza quase preto e no Claro fica um tom abaixo do painel (21/12/2026); antes, as faixas livres do rádio saíam quase pretas no Claro.
+- O Claro troca o vazio do espectro do rádio (`--c-vazio`), que no Escuro é o cinza quase preto e no Claro fica um cinza quase branco, mais claro que o controle branco (21/12/2026); antes, as faixas livres do rádio saíam quase pretas no Claro, e com o primeiro par claro sumiam na faixa do controle branco.
 
 ## 2.0.1 (03/12/2026)
 

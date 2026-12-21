@@ -134,6 +134,16 @@ def test_o_vazio_do_espectro_fica_um_tom_abaixo_do_painel_sem_pesar() -> None:
     assert all(_contraste(vazio, TOKENS[f]) < 1.3 for f in FUNDOS), "o vazio do espectro pesa como texto"
 
 
+OS_PLASTICOS_MAIS_CLAROS = {"white": "#e4e0d8", "astro-bot": "#e8e4dc"}
+
+
+def test_o_vazio_do_espectro_se_separa_do_controle_branco() -> None:
+    vazio = TOKENS["--c-vazio"]
+    juntos = {nome: round(_contraste(vazio, cor), 3) for nome, cor in OS_PLASTICOS_MAIS_CLAROS.items()
+              if _contraste(vazio, cor) < 1.1}
+    assert juntos == {}, f"a faixa livre some na faixa do controle claro: {juntos}"
+
+
 def test_o_manifesto_passa_pela_regua_do_hefesto() -> None:
     manifesto = pytest.importorskip("hefesto_dualsense4unix.mods.manifesto")
     aceito = manifesto.ler_manifesto(RAIZ)
