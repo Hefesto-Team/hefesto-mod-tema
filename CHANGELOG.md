@@ -1,5 +1,9 @@
 # Mudanças
 
+## Por publicar
+
+- O Claro troca o vazio do espectro do rádio (`--c-vazio`), que no Escuro é o cinza quase preto e no Claro fica um tom abaixo do painel (21/12/2026); antes, as faixas livres do rádio saíam quase pretas no Claro.
+
 ## 2.0.1 (03/12/2026)
 
 - A extensão passa a GPL-3.0-or-later (26/11/2026): o `LICENSE` é o texto da GPL-3, e o `licenca` do manifesto e a seção «Licença» do README dizem o mesmo, com uma prova que confere os três. Antes era MIT; a autoria fica.

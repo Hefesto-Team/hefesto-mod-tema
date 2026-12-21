@@ -128,6 +128,12 @@ def test_o_fundo_em_volta_da_janela_fica_um_tom_abaixo_do_fundo() -> None:
     assert _contraste(TOKENS["--fg"], TOKENS["--fundo-da-pagina"]) >= 4.5
 
 
+def test_o_vazio_do_espectro_fica_um_tom_abaixo_do_painel_sem_pesar() -> None:
+    vazio = TOKENS["--c-vazio"]
+    assert _luminancia(vazio) < _luminancia(TOKENS["--panel"])
+    assert all(_contraste(vazio, TOKENS[f]) < 1.3 for f in FUNDOS), "o vazio do espectro pesa como texto"
+
+
 def test_o_manifesto_passa_pela_regua_do_hefesto() -> None:
     manifesto = pytest.importorskip("hefesto_dualsense4unix.mods.manifesto")
     aceito = manifesto.ler_manifesto(RAIZ)
