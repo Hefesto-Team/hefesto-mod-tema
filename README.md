@@ -92,6 +92,10 @@ python3 -m pytest testes
 Só a biblioteca padrão do Python e o `pytest`. Com o Hefesto importável no mesmo Python, o manifesto e a folha
 passam também pela régua dele.
 
+A versão mínima do manifesto (o campo `hefesto`) tem prova própria, o `testes/test_o_hefesto_minimo.py`: com
+`HEFESTO_DO_MINIMO` apontando a pasta `src` do Hefesto dessa versão (com o `pyproject.toml` dela ao lado), ele
+confere que esse Hefesto aceita o manifesto; sem a variável, pula dizendo o motivo.
+
 ## Licença
 
 GPL-3.0-or-later, de Vitória Maria e André Farias (`LICENSE`).
