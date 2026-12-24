@@ -1,10 +1,11 @@
 # Mudanças
 
-## Por publicar
+## 2.0.2 (24/12/2026)
 
 - O Claro troca o vazio do espectro do rádio (`--c-vazio`), que no Escuro é o cinza quase preto e no Claro fica um cinza quase branco, mais claro que o controle branco (21/12/2026); antes, as faixas livres do rádio saíam quase pretas no Claro, e com o primeiro par claro sumiam na faixa do controle branco.
 - O manifesto declara o Hefesto mínimo, 0.9.5.5, o primeiro que conhece o campo `hefesto` (24/12/2026). O Hefesto 0.9.5.4 ou mais antigo recusa o manifesto pelo campo que não conhece e fica com a 2.0.1; quando o mínimo subir, a recusa passa a dizer «pede o Hefesto X ou mais novo».
 - A versão mínima ganha prova: com `HEFESTO_DO_MINIMO` apontando a pasta `src` do Hefesto dessa versão (com o `pyproject.toml` dela ao lado), o `testes/test_o_hefesto_minimo.py` confere que esse Hefesto aceita o manifesto; sem a variável, o teste pula dizendo o motivo.
+- As duas provas que passam a folha pela régua do Hefesto pulam, dizendo o motivo, quando o Hefesto ao lado é um clone sem as páginas geradas (a régua lê delas as cores da casa); antes, quebravam num arquivo que só existe depois de gerar. Com o Hefesto instalado, rodam como antes. O resumo dos testes passa a dizer o motivo de todo pulo.
 
 ## 2.0.1 (03/12/2026)
 

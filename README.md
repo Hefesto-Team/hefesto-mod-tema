@@ -90,7 +90,8 @@ python3 -m pytest testes
 ```
 
 Só a biblioteca padrão do Python e o `pytest`. Com o Hefesto importável no mesmo Python, o manifesto e a folha
-passam também pela régua dele.
+passam também pela régua dele; se esse Hefesto for um clone sem as páginas geradas, as duas provas da régua do tema
+pulam dizendo o motivo.
 
 A versão mínima do manifesto (o campo `hefesto`) tem prova própria, o `testes/test_o_hefesto_minimo.py`: com
 `HEFESTO_DO_MINIMO` apontando a pasta `src` do Hefesto dessa versão (com o `pyproject.toml` dela ao lado), ele

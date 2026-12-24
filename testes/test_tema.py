@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -36,6 +37,15 @@ def _contraste(a: str, b: str) -> float:
 
 
 TOKENS = _tokens(FOLHA)
+
+
+def _regua_do_tema() -> Any:
+    tema = pytest.importorskip("hefesto_dualsense4unix.mods.tema")
+    pagina = getattr(tema, "PAGINA_DOS_TOKENS", None)
+    if pagina is not None and not pagina.is_file():
+        pytest.skip(f"o Hefesto do caminho é um clone sem as páginas geradas ({pagina.name}): "
+                    "a régua do tema lê dela as cores da casa")
+    return tema
 
 
 def test_o_manifesto_e_so_tema_sem_processo() -> None:
@@ -112,7 +122,7 @@ def test_o_css_de_quem_usa_e_uma_opcao_so_e_vem_desligada() -> None:
 
 
 def test_a_regua_do_hefesto_aceita_a_folha() -> None:
-    tema = pytest.importorskip("hefesto_dualsense4unix.mods.tema")
+    tema = _regua_do_tema()
     aceito = tema.validar(FOLHA)
     assert aceito.tokens["--app-bg"] == TOKENS["--app-bg"]
 
@@ -182,7 +192,7 @@ def test_o_exemplo_do_readme_passa_pela_regua_do_meu_css() -> None:
 
 def test_o_readme_diz_onde_mora_o_importado_e_o_que_o_hefesto_faz_com_o_important(
         tmp_path: Path) -> None:
-    tema = pytest.importorskip("hefesto_dualsense4unix.mods.tema")
+    tema = _regua_do_tema()
     caminhos = pytest.importorskip("hefesto_dualsense4unix.utils.xdg_paths")
     importados = pytest.importorskip("hefesto_dualsense4unix.mods.importados")
     instalador = pytest.importorskip("hefesto_dualsense4unix.mods.instalador")
