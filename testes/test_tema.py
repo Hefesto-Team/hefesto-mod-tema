@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import json
 import re
-from pathlib import Path
-from typing import Any
+import shutil
+import subprocess
 
 import pytest
+from apoio import RAIZ, Casa
 
-RAIZ = Path(__file__).resolve().parents[1]
 MANIFESTO = json.loads((RAIZ / "hefesto-mod.json").read_text(encoding="utf-8"))
 FOLHA = (RAIZ / MANIFESTO["tema"]["folhas_por_escolha"]["Claro"]).read_text(encoding="utf-8")
 OPCOES = {o["id"]: o for o in MANIFESTO["opcoes"]}
@@ -15,6 +15,7 @@ OPCOES = {o["id"]: o for o in MANIFESTO["opcoes"]}
 TEXTOS = ("--fg", "--texto-suave", "--texto-mudo", "--comment", "--rot-campo")
 FUNDOS = ("--app-bg", "--panel", "--elevated")
 ACENTOS = ("--green", "--cyan", "--purple", "--orange", "--pink", "--red", "--yellow")
+DA_BARRA = {"color", "background", "border-bottom", "border-radius", "font-weight"}
 PROIBIDO = re.compile(r"url\(|@import|\\|var\(|!important", re.IGNORECASE)
 
 
@@ -37,15 +38,6 @@ def _contraste(a: str, b: str) -> float:
 
 
 TOKENS = _tokens(FOLHA)
-
-
-def _regua_do_tema() -> Any:
-    tema = pytest.importorskip("hefesto_dualsense4unix.mods.tema")
-    pagina = getattr(tema, "PAGINA_DOS_TOKENS", None)
-    if pagina is not None and not pagina.is_file():
-        pytest.skip(f"o Hefesto do caminho é um clone sem as páginas geradas ({pagina.name}): "
-                    "a régua do tema lê dela as cores da casa")
-    return tema
 
 
 def test_o_manifesto_e_so_tema_sem_processo() -> None:
@@ -121,10 +113,19 @@ def test_o_css_de_quem_usa_e_uma_opcao_so_e_vem_desligada() -> None:
     assert not (RAIZ / "meu.css").exists(), "o CSS de quem usa mora nos dados, não na extensão"
 
 
-def test_a_regua_do_hefesto_aceita_a_folha() -> None:
-    tema = _regua_do_tema()
-    aceito = tema.validar(FOLHA)
-    assert aceito.tokens["--app-bg"] == TOKENS["--app-bg"]
+def test_o_hefesto_liga_o_tema_com_a_folha_da_pasta(casa: Casa) -> None:
+    casa.instalar(casa.copia_do_tema("inteira", FOLHA))
+    codigo, dito = casa.ligar(MANIFESTO["id"])
+    assert codigo == 0 and "ligada" in dito, dito
+
+
+@pytest.mark.parametrize("estrago", ["#dddddd", "url(x)"])
+def test_o_hefesto_nao_liga_o_tema_com_a_folha_estragada(casa: Casa, estrago: str) -> None:
+    folha = FOLHA.replace(f"--fg:{TOKENS['--fg']};", f"--fg:{estrago};", 1)
+    assert folha != FOLHA
+    casa.instalar(casa.copia_do_tema("estragada", folha))
+    codigo, dito = casa.ligar(MANIFESTO["id"])
+    assert codigo != 0 and "não liga" in dito, dito
 
 
 def test_a_logo_ganha_o_disco_escuro_de_sempre() -> None:
@@ -154,12 +155,10 @@ def test_o_vazio_do_espectro_se_separa_do_controle_branco() -> None:
     assert juntos == {}, f"a faixa livre some na faixa do controle claro: {juntos}"
 
 
-def test_o_manifesto_passa_pela_regua_do_hefesto() -> None:
-    manifesto = pytest.importorskip("hefesto_dualsense4unix.mods.manifesto")
-    aceito = manifesto.ler_manifesto(RAIZ)
-    assert aceito.id == "gerenciador-de-tema" and aceito.nome == "Gerenciador de Tema"
-    assert [o.id for o in aceito.opcoes] == list(OPCOES)
-    assert aceito.opcao_do_css is not None and aceito.opcao_do_css.id == "meu_css"
+def test_o_mod_validar_do_hefesto_confere(hefesto: list[str]) -> None:
+    feito = subprocess.run([*hefesto, "mod", "validar", str(RAIZ)], capture_output=True, text=True,
+                           timeout=60, check=False)
+    assert feito.returncode == 0 and "confere" in feito.stdout, feito.stdout + feito.stderr
 
 
 def _exemplo_do_meu_css() -> dict[str, str]:
@@ -183,29 +182,68 @@ def test_o_exemplo_do_readme_guarda_o_hover_de_cada_botao() -> None:
         assert repouso and sobre and sobre != repouso, (botao, repouso, sobre)
 
 
-def test_o_exemplo_do_readme_passa_pela_regua_do_meu_css() -> None:
-    meu_css = pytest.importorskip("hefesto_dualsense4unix.mods.meu_css")
-    aplicada = meu_css.aplicar(_exemplo_do_meu_css()["texto"])
-    seletores = {s for s, _ in meu_css.regras_da_janela(aplicada)}
-    assert {f"headerbar button.{b}:hover" for b in ("fechar", "minimizar", "maximizar")} <= seletores
+def test_o_exemplo_do_readme_so_usa_o_que_o_readme_diz_que_vale_na_barra() -> None:
+    texto = _exemplo_do_meu_css()["texto"]
+    assert not re.search(r"url\(|@import|expression\(|\\|<|gradient\(", texto)
+    assert len(texto.encode("utf-8")) <= 16 * 1024
+    regras = re.findall(r"^([^{}\n]+?) \{([^{}]*)\}$", texto, re.M)
+    assert len(regras) == texto.count("{") == texto.count("}")
+    da_barra = {seletor: corpo for seletor, corpo in regras if seletor.startswith("headerbar")}
+    assert {f"headerbar button.{b}:hover"
+            for b in ("fechar", "minimizar", "maximizar")} <= set(da_barra)
+    for seletor, corpo in da_barra.items():
+        nomes = {d.split(":", 1)[0].strip() for d in corpo.split(";") if d.strip()}
+        assert nomes <= DA_BARRA, (seletor, nomes - DA_BARRA)
+        assert set(re.findall(r"var\((--[\w-]+)\)", corpo)) <= set(TOKENS), seletor
 
 
-def test_o_readme_diz_onde_mora_o_importado_e_o_que_o_hefesto_faz_com_o_important(
-        tmp_path: Path) -> None:
-    tema = _regua_do_tema()
-    caminhos = pytest.importorskip("hefesto_dualsense4unix.utils.xdg_paths")
-    importados = pytest.importorskip("hefesto_dualsense4unix.mods.importados")
-    instalador = pytest.importorskip("hefesto_dualsense4unix.mods.instalador")
+def test_a_troca_da_tema_claro_leva_as_escolhas_e_o_meu_css(casa: Casa) -> None:
+    antiga = casa.extensoes / "antiga"
+    antiga.mkdir()
+    (antiga / "hefesto-mod.json").write_text(json.dumps({
+        "id": "tema-claro", "nome": "Tema claro", "versao": "1.2.0", "api": ">=2,<3",
+        "licenca": MANIFESTO["licenca"], "descricao": "A de antes.",
+        "tipos": ["tema"], "permissoes": ["tema"],
+        "tema": {"botoes": "esquerda", "botoes_pela_opcao": "botoes_a_esquerda",
+                 "arquivo": "tema.css", "cor_pela_opcao": "cores_claras"},
+        "opcoes": [{"id": nome, "rotulo": rotulo, "tipo": tipo, "padrao": False}
+                   for nome, rotulo, tipo in (("cores_claras", "Cores", "ligado"),
+                                              ("botoes_a_esquerda", "Botões", "ligado"),
+                                              ("meu_css", "Meu CSS", "css"))],
+    }), encoding="utf-8")
+    (antiga / "tema.css").write_text(FOLHA, encoding="utf-8")
+    shutil.copy(RAIZ / "LICENSE", antiga / "LICENSE")
+    casa.instalar(antiga)
+    guardado = casa.da_extensao("tema-claro")
+    guardado.mkdir(parents=True)
+    (guardado / "opcoes.json").write_text(json.dumps(
+        {"cores_claras": True, "botoes_a_esquerda": True, "meu_css": True}), encoding="utf-8")
+    (guardado / "meu.css").write_text(".logo { border-radius: 50%; }\n", encoding="utf-8")
+    codigo, dito = casa.ligar("tema-claro")
+    assert codigo == 0, dito
+    casa.instalar(casa.copia_do_tema("nova", FOLHA))
+    escolhas = casa.escolhas(MANIFESTO["id"])
+    assert {k: escolhas.get(k) for k in ("tema", "botoes", "meu_css")} == {
+        "tema": "Claro", "botoes": "Esquerda", "meu_css": True}
+    assert (casa.da_extensao(MANIFESTO["id"]) / "meu.css").read_text(encoding="utf-8") == (
+        ".logo { border-radius: 50%; }\n")
+    listadas = casa.rodar("listar").stdout
+    assert MANIFESTO["id"] in listadas and "tema-claro" not in listadas
+
+
+def test_o_readme_diz_onde_mora_o_importado(casa: Casa) -> None:
     leia = " ".join((RAIZ / "README.md").read_text(encoding="utf-8").split())
-    lugares = instalador.Lugares(codigo=tmp_path / "código", dados=tmp_path / "dados" / "mods",
-                                 registro=tmp_path / "config" / "mods.json",
-                                 estado=tmp_path / "estado" / "mods.json")
-    copia = importados.caminho(MANIFESTO["id"], "tema_importado", lugares)
-    assert copia.parent == lugares.registro.parent / "mods" / MANIFESTO["id"]
-    assert caminhos.mods_registro_path().parent == caminhos.config_dir()
-    assert f"{caminhos.config_dir().name}/mods/{MANIFESTO['id']}/" in leia
+    casa.instalar(casa.copia_do_tema("inteira", FOLHA))
+    assert (casa.config / "mods.json").is_file()
+    assert f"~/.config/{casa.config.name}/mods/{MANIFESTO['id']}/" in leia
     assert "mora na pasta de dados da extensão" not in leia
+
+
+def test_o_important_no_fim_de_um_valor_nao_recusa_a_folha(casa: Casa) -> None:
     marcada = FOLHA.replace(TOKENS["--fg"] + ";", TOKENS["--fg"] + " !important;", 1)
     assert marcada != FOLHA
-    assert tema.validar(marcada).tokens == tema.validar(FOLHA).tokens
+    casa.instalar(casa.copia_do_tema("marcada", marcada))
+    codigo, dito = casa.ligar(MANIFESTO["id"])
+    assert codigo == 0, dito
+    leia = " ".join((RAIZ / "README.md").read_text(encoding="utf-8").split())
     assert "`!important` no fim de um valor se ignora" in leia

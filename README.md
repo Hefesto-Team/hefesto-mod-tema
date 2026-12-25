@@ -89,9 +89,12 @@ antiga e mantém as escolhas já feitas (Claro e botões à esquerda) e o `meu.c
 python3 -m pytest testes
 ```
 
-Só a biblioteca padrão do Python e o `pytest`. Com o Hefesto importável no mesmo Python, o manifesto e a folha
-passam também pela régua dele; se esse Hefesto for um clone sem as páginas geradas, as duas provas da régua do tema
-pulam dizendo o motivo.
+Só a biblioteca padrão do Python e o `pytest`. O `hefesto_mod.py` da raiz é o kit do Hefesto, copiado sem mudar um
+byte, e só os testes o usam: a extensão segue sem programa nenhum. Com o Hefesto importável no mesmo Python, ou com o
+comando dele em `HEFESTO_COMANDO`, as provas chamam o próprio Hefesto numa casa de mentira: o `mod validar` confere o
+manifesto, e o `mod instalar` e o `mod ligar` passam a folha pela régua do tema e levam as escolhas da `tema-claro`.
+Sem ele, essas provas pulam dizendo o motivo; se o Hefesto for um clone sem as páginas geradas, pulam as quatro que ligam o
+tema, e `python -m hefesto_dualsense4unix.interface.gerar` gera as páginas.
 
 A versão mínima do manifesto (o campo `hefesto`) tem prova própria, o `testes/test_o_hefesto_minimo.py`: com
 `HEFESTO_DO_MINIMO` apontando a pasta `src` do Hefesto dessa versão (com o `pyproject.toml` dela ao lado), ele
