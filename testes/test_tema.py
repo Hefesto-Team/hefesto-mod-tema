@@ -12,8 +12,9 @@ MANIFESTO = json.loads((RAIZ / "hefesto-mod.json").read_text(encoding="utf-8"))
 FOLHA = (RAIZ / MANIFESTO["tema"]["folhas_por_escolha"]["Claro"]).read_text(encoding="utf-8")
 OPCOES = {o["id"]: o for o in MANIFESTO["opcoes"]}
 
-TEXTOS = ("--fg", "--texto-suave", "--texto-mudo", "--comment", "--rot-campo")
+TEXTOS = ("--fg", "--texto-suave", "--texto-mudo", "--comment")
 FUNDOS = ("--app-bg", "--panel", "--elevated")
+DO_NUCLEO = ("--rot-campo",)
 ACENTOS = ("--green", "--cyan", "--purple", "--orange", "--pink", "--red", "--yellow")
 DA_BARRA = {"color", "background", "border-bottom", "border-radius", "font-weight"}
 PROIBIDO = re.compile(r"url\(|@import|\\|var\(|!important", re.IGNORECASE)
@@ -62,8 +63,9 @@ def test_cada_texto_e_cada_destaque_passa_sobre_cada_fundo(grupo: tuple[str, ...
             assert _contraste(TOKENS[cor], TOKENS[fundo]) >= piso, (cor, fundo)
 
 
-def test_o_rotulo_de_campo_segue_o_verde() -> None:
-    assert TOKENS["--rot-campo"] == TOKENS["--green"]
+def test_a_folha_nao_escreve_o_papel_que_e_do_nucleo() -> None:
+    fixados = sorted(set(DO_NUCLEO) & set(TOKENS))
+    assert fixados == [], f"a folha fixa a cor de um papel que o Hefesto decide: {fixados}"
 
 
 def test_o_escuro_e_o_padrao_e_o_claro_esta_a_um_clique() -> None:

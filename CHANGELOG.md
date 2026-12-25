@@ -2,7 +2,8 @@
 
 ## 2.0.3 (25/12/2026)
 
-- O repositório traz o kit do Hefesto, o `hefesto_mod.py` 5, copiado sem mudar um byte, com uma prova que reprova a cópia velha ou mudada. Só os testes o usam: a extensão segue sem programa nenhum, e a janela e a folha do Claro não mudam.
+- O Claro deixa de fixar a cor do rótulo dos campos (`--rot-campo`), e quem a decide é o Hefesto de quem usa: até a 0.9.5.9, o verde do tema, como antes; no Hefesto que põe esses rótulos no texto suave, eles saem no texto suave também no Claro, em vez de seguir verdes.
+- O repositório traz o kit do Hefesto, o `hefesto_mod.py` 5, copiado sem mudar um byte, com uma prova que reprova a cópia velha ou mudada. Só os testes o usam: a extensão segue sem programa nenhum, e a janela não muda.
 - As provas com o Hefesto passam pelos comandos dele (`mod validar`, `mod instalar` e `mod ligar`), numa casa de mentira, e não mais por importar o código dele; outra prova reprova quem voltar a importar. Ganharam prova de verdade a folha estragada, que não liga, e a troca da `tema-claro`, que leva as escolhas e o `meu.css`.
 - A conferência no GitHub passa ao fluxo do projeto do Hefesto, no Python 3.10 e no 3.12, com o Hefesto da versão mínima e o conferidor que reprova a corrida.
 
