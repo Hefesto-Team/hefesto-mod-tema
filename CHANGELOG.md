@@ -6,13 +6,14 @@
 - O manifesto declara o Hefesto mínimo, 0.9.5.5, o primeiro que conhece o campo `hefesto` (24/12/2026). O Hefesto 0.9.5.4 ou mais antigo recusa o manifesto pelo campo que não conhece e fica com a 2.0.1; quando o mínimo subir, a recusa passa a dizer «pede o Hefesto X ou mais novo».
 - A versão mínima ganha prova: com `HEFESTO_DO_MINIMO` apontando a pasta `src` do Hefesto dessa versão (com o `pyproject.toml` dela ao lado), o `testes/test_o_hefesto_minimo.py` confere que esse Hefesto aceita o manifesto; sem a variável, o teste pula dizendo o motivo.
 - As duas provas que passam a folha pela régua do Hefesto pulam, dizendo o motivo, quando o Hefesto ao lado é um clone sem as páginas geradas (a régua lê delas as cores da casa); antes, quebravam num arquivo que só existe depois de gerar. Com o Hefesto instalado, rodam como antes. O resumo dos testes passa a dizer o motivo de todo pulo.
+- O README diz a versão certa em que a cópia do que se importa passou para a pasta da extensão na configuração do Hefesto: a 0.9.5.5, não a 0.9.6.
 
 ## 2.0.1 (03/12/2026)
 
 - A extensão passa a GPL-3.0-or-later (26/11/2026): o `LICENSE` é o texto da GPL-3, e o `licenca` do manifesto e a seção «Licença» do README dizem o mesmo, com uma prova que confere os três. Antes era MIT; a autoria fica.
 - O exemplo do Meu CSS no README guarda o `:hover` de cada botão da barra, e o README diz que desligar o Meu CSS devolve a barra da interface na hora (01/11/2026).
 - O repositório roda os próprios testes e o conferidor do Hefesto a cada push e toda segunda-feira (25/11/2026).
-- O README diz onde mora a cópia do que se importa (desde o Hefesto 0.9.6, a pasta da extensão na configuração do Hefesto, não a de dados) e que o `!important` no fim de um valor do tema importado se ignora, em vez de recusar a folha.
+- O README diz onde mora a cópia do que se importa (desde o Hefesto 0.9.5.5, a pasta da extensão na configuração do Hefesto, não a de dados) e que o `!important` no fim de um valor do tema importado se ignora, em vez de recusar a folha.
 
 ## 2.0.0 (30/10/2026)
 
