@@ -1,5 +1,11 @@
 # Mudanças
 
+## 2.0.3 (25/12/2026)
+
+- O repositório traz o kit do Hefesto, o `hefesto_mod.py` 5, copiado sem mudar um byte, com uma prova que reprova a cópia velha ou mudada. Só os testes o usam: a extensão segue sem programa nenhum, e a janela e a folha do Claro não mudam.
+- As provas com o Hefesto passam pelos comandos dele (`mod validar`, `mod instalar` e `mod ligar`), numa casa de mentira, e não mais por importar o código dele; outra prova reprova quem voltar a importar. Ganharam prova de verdade a folha estragada, que não liga, e a troca da `tema-claro`, que leva as escolhas e o `meu.css`.
+- A conferência no GitHub passa ao fluxo do projeto do Hefesto, no Python 3.10 e no 3.12, com o Hefesto da versão mínima e o conferidor que reprova a corrida.
+
 ## 2.0.2 (24/12/2026)
 
 - O Claro troca o vazio do espectro do rádio (`--c-vazio`), que no Escuro é o cinza quase preto e no Claro fica um cinza quase branco, mais claro que o controle branco (21/12/2026); antes, as faixas livres do rádio saíam quase pretas no Claro, e com o primeiro par claro sumiam na faixa do controle branco.

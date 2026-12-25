@@ -1,7 +1,7 @@
 {
   "id": "gerenciador-de-tema",
   "nome": "Gerenciador de Tema",
-  "versao": "2.0.2",
+  "versao": "2.0.3",
   "api": ">=2,<3",
   "hefesto": "0.9.5.5",
   "licenca": "GPL-3.0-or-later",
